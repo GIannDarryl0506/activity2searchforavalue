@@ -1,71 +1,53 @@
 <!DOCTYPE html>
 <html>
 <body>
+<h2>Activity 2: Search for a Value</h2>
+ <label>Enter Array:</label><br>
+ <input type="text" id="arrayInput" placeholder="ex. 20, 84, 67, 76, 32"><br><br>
 
-  <h2>Activity 3: Sort the Entered Array</h2>
+<label>Enter Search Value:</label><br>
+  <input type="number" id="searchInput" placeholder="ex. 10"><br><br>
 
-  <label>Enter Array (comma-separated):</label><br>
-  <input type="text" id="arrayInput" placeholder="95, 88, 90, 85, 92"><br><br>
+<button onclick="searchArray()">Search</button>
 
-  <button onclick="sortArray()">Sort Array</button>
+<p id="result"></p>
 
-  <p id="result"></p>
-
-  <script>
-    function sortArray() {
+<script>
+    function searchArray() {
+      // Gets the value
       const arrayText = document.getElementById("arrayInput").value;
+      const target = Number(document.getElementById("searchInput").value);
       const resultElement = document.getElementById("result");
 
-      // don't continue if the box is empty
-      if (arrayText.trim() === "") {
-        resultElement.innerText = "Please enter array elements.";
+      // Be sure to fill both text fields 
+      if (arrayText === "" || document.getElementById("searchInput").value === "") {
+        resultElement.innerText = "Please fill in both text fields.";
         return;
       }
 
-      // split by comma and turn each one into a number
+      // Needs a comma for each number
       const rawArray = arrayText.split(",");
-      const originalArray = [];
-
+      const numbers = [];
       for (let i = 0; i < rawArray.length; i++) {
-        const num = Number(rawArray[i].trim());
-        // skip anything that isn't a real number
-        if (!isNaN(num) && rawArray[i].trim() !== "") {
-          originalArray.push(num);
+        numbers.push(Number(rawArray[i].trim()));
+      }
+
+      // Look through the value 
+      let foundIndex = -1;
+
+      for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] === target) {
+          foundIndex = i;
+          break; 
         }
       }
 
-      // copy the array so we can sort a separate one
-      const sortedArray = [];
-      for (let i = 0; i < originalArray.length; i++) {
-        sortedArray.push(originalArray[i]);
+      // Shows the result
+      if (foundIndex !== -1) {
+        resultElement.innerText = "Value " + target + " found at index " + foundIndex + ".";
+      } else {
+        resultElement.innerText = "Value " + target + " does not exist in the array.";
       }
-
-      // bubble sort - keep swapping until everything is in order
-      for (let i = 0; i < sortedArray.length - 1; i++) {
-        for (let j = 0; j < sortedArray.length - 1 - i; j++) {
-          if (sortedArray[j] > sortedArray[j + 1]) {
-            let temp = sortedArray[j];
-            sortedArray[j] = sortedArray[j + 1];
-            sortedArray[j + 1] = temp;
-          }
-        }
-      }
-
-      // show the original array first
-      let text = "Original Array: [" + originalArray.join(", ") + "]<br><br>";
-      text += "Elements Before Sorting:<br>";
-      for (let i = 0; i < originalArray.length; i++) {
-        text += "Index " + i + ": " + originalArray[i] + "<br>";
-      }
-
-      // then show the sorted one
-      text += "<br>Sorted Array: [" + sortedArray.join(", ") + "]<br><br>";
-      text += "Elements After Sorting:<br>";
-      for (let i = 0; i < sortedArray.length; i++) {
-        text += "Index " + i + ": " + sortedArray[i] + "<br>";
-      }
-
-      resultElement.innerHTML = text;
     }
   </script>
 
