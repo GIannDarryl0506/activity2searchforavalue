@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>Activity 3: Sort the Entered Array</h2>
+
+  <label>Enter Array (comma-separated):</label><br>
+  <input type="text" id="arrayInput" placeholder="95, 88, 90, 85, 92"><br><br>
+
+  <button onclick="sortArray()">Sort Array</button>
+
+  <p id="result"></p>
+
+  <script>
+    function sortArray() {
+      const arrayText = document.getElementById("arrayInput").value;
+      const resultElement = document.getElementById("result");
+
+      // don't continue if the box is empty
+      if (arrayText.trim() === "") {
+        resultElement.innerText = "Please enter array elements.";
+        return;
+      }
+
+      // split by comma and turn each one into a number
+      const rawArray = arrayText.split(",");
+      const originalArray = [];
+
+      for (let i = 0; i < rawArray.length; i++) {
+        const num = Number(rawArray[i].trim());
+        // skip anything that isn't a real number
+        if (!isNaN(num) && rawArray[i].trim() !== "") {
+          originalArray.push(num);
+        }
+      }
+
+      // copy the array so we can sort a separate one
+      const sortedArray = [];
+      for (let i = 0; i < originalArray.length; i++) {
+        sortedArray.push(originalArray[i]);
+      }
+
+      // bubble sort - keep swapping until everything is in order
+      for (let i = 0; i < sortedArray.length - 1; i++) {
+        for (let j = 0; j < sortedArray.length - 1 - i; j++) {
+          if (sortedArray[j] > sortedArray[j + 1]) {
+            let temp = sortedArray[j];
+            sortedArray[j] = sortedArray[j + 1];
+            sortedArray[j + 1] = temp;
+          }
+        }
+      }
+
+      // show the original array first
+      let text = "Original Array: [" + originalArray.join(", ") + "]<br><br>";
+      text += "Elements Before Sorting:<br>";
+      for (let i = 0; i < originalArray.length; i++) {
+        text += "Index " + i + ": " + originalArray[i] + "<br>";
+      }
+
+      // then show the sorted one
+      text += "<br>Sorted Array: [" + sortedArray.join(", ") + "]<br><br>";
+      text += "Elements After Sorting:<br>";
+      for (let i = 0; i < sortedArray.length; i++) {
+        text += "Index " + i + ": " + sortedArray[i] + "<br>";
+      }
+
+      resultElement.innerHTML = text;
+    }
+  </script>
+
+</body>
+</html>
